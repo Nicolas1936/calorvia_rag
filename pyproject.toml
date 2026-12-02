@@ -30,6 +30,7 @@ dependencies = [
 
 [project.scripts]
 calorvia-ask = "calorvia_rag.rag.ask:main"
+calorvia-api = "calorvia_rag.api:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

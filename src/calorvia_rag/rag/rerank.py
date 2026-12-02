@@ -11,7 +11,7 @@ def call_reranker(query, chunks, top_n):
         'documents': [chunk.payload['text'] for chunk in chunks],
         'top_n': top_n,
     }
-    r = rq.post(settings.rerank_url, json = payload)
+    r = rq.post(settings.rerank_url, json = payload, timeout = 60)
     r.raise_for_status()
     return [(chunks[result['index']], result['relevance_score']) for result in r.json()['results']]
 

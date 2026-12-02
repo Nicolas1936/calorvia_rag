@@ -68,6 +68,7 @@ docker compose --profile on-demand create    # conteneurs des LLM, démarrés pa
 | 8000 | llama-swap : `qwen3.8-27b` (génération), `gemma-4-26b` (juge), `qwen3.8-vision` (VLM). Configuration dans `config.yaml` |
 | 8001 | embedder `bge-m3` (vLLM) |
 | 8002 | reranker `bge-reranker-v2-m3` (vLLM) |
+| 8010 | API FastAPI, `uv run calorvia-api` (documentation : http://localhost:8010/docs) |
 
 ## Reproduire `v1.0`
 
@@ -138,7 +139,7 @@ Une fois Qwen chargé, chaque réponse prend de 3 à 6 secondes.
 
 ```
 src/calorvia_rag/
-  config.py, db.py, qdrant.py, embedding.py, git_info.py
+  config.py, db.py, qdrant.py, embedding.py, git_info.py, api.py
   etl/          inventory, metadata, convert, excel, vision, chunker, index
   rag/          search, rerank, translate, ask
   evaluation/   runner, metrics, judge, export
