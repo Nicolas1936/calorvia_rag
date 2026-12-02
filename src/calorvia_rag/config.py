@@ -21,7 +21,11 @@ class Settings(BaseSettings):
     embedding_url: str = f'http://{ip_address}:8001/v1'
     rerank_url: str = f'http://{ip_address}:8002/rerank'
     llm_parallel_requests: int = 3
-
+    
+    # API HTTP (les ports 8000 à 8002 sont pris par les modèles)
+    api_host: str = '127.0.0.1'
+    api_port: int = 8010
+    
     # folder paths
     corpus_folder: Path = Path('./data/calorvia')
     processed_documents_folder: Path = Path('./data/calorvia_export')
